@@ -3,10 +3,22 @@ import './App.css'
 
 function App() {
   const [todos, setTodos] = useState([
-    { id: 1, text: '掃除', complited: false },
-    { id: 2, text: '洗濯', complited: true },
-    { id: 3, text: '買い物', complited: false },
+    { id: 1, text: '掃除', completed: false },
+    { id: 2, text: '洗濯', completed: true },
+    { id: 3, text: '買い物', completed: false },
   ])
+
+  const [inputText, setInputText] = useState('')
+
+  const handAdd = (e) => {
+    e.preventDefault()
+    const text = inputText.trim()
+    if (text === '') return
+
+    const newToDo = { id: crypto.randomUUID(), text: text, completed: false }
+    setTodos([...todos, newToDo])
+    setInputText('')
+  }
 
   return (
     <div>
