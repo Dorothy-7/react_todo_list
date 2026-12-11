@@ -10,7 +10,7 @@ function App() {
 
   const [inputText, setInputText] = useState('')
 
-  const handAdd = (e) => {
+  const handleAdd = (e) => {
     e.preventDefault()
     const text = inputText.trim()
     if (text === '') return
@@ -23,6 +23,15 @@ function App() {
   return (
     <div>
       <h1>Todo List</h1>
+      <form onSubmit={handleAdd}>
+        <input
+          type="text"
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+        />
+        <button type="submit">保存</button>
+      </form>
+
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>{todo.text}</li>
