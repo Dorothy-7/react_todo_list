@@ -19,10 +19,22 @@ function App() {
     setTodos([...todos, newToDo])
     setInputText('')
   }
+  const handleToggle = (id) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
+    )
+  }
+
+  const totalCount = todos.length
+  const completedCount = todos.filter((todo) => todo.completed).length
+  const activeCount = totalCount - completedCount
 
   return (
     <div>
       <h1>Todo List</h1>
+
       <form onSubmit={handleAdd}>
         <input
           type="text"
@@ -32,9 +44,21 @@ function App() {
         <button type="submit">保存</button>
       </form>
 
+      <p>
+        全てのタスク：{totalCount} 完了済み：{completedCount} 未完了：
+        {activeCount}
+      </p>
+
       <ul>
         {todos.map((todo) => (
-          <li key={todo.id}>{todo.text}</li>
+          <li key={todo.id}>
+            <input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={() => handleToggle(todo.id)}
+            />
+            <span>{todo.text}</span>
+          </li>
         ))}
       </ul>
     </div>
