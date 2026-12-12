@@ -10,6 +10,9 @@ function App() {
 
   const [inputText, setInputText] = useState('')
 
+  const [editingId, setEditingId] = useState(null)
+  const [editingText, setEditingText] = useState('')
+
   const handleAdd = (e) => {
     e.preventDefault()
     const text = inputText.trim()
@@ -30,6 +33,24 @@ function App() {
     if (window.confirm('本当によろしいですか？')) {
       setTodos(todos.filter((todo) => todo.id !== id))
     }
+  }
+
+  const handleEditStart = (todo) => {
+    setEditingId(todo.id)
+    setEditingText(todo.text)
+  }
+
+  const handleEditSave = (e) => {
+    e.preventDefault()
+    if (editingText.trim() === '') return
+
+    setTodos(
+      todos.map((todo) =>
+        todo.id === editingId ? { ...todo, text: editingText } : todo,
+      ),
+    )
+    setEditingId(null)
+    setEditingText('')
   }
 
   const totalCount = todos.length
@@ -57,19 +78,36 @@ function App() {
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            <input
-              type="checkbox"
-              checked={todo.completed}
-              onChange={() => handleToggle(todo.id)}
-            />
-            <span>{todo.text}</span>
-            <button type="button" onClick={() => handleDelete(todo.id)}>
-              削除
-            </button>
+            {editingId === todo.id ? (
+              <form onSubmit={handleEditSave}>
+                <input
+                  type="text"
+                  value={editingText}
+                  onChange={(e) => setEditingText(e.target.value)}
+                />
+                <button type="submit">保存</button>
+              </form>
+            ) : (
+              <>
+                <input
+                  type="checkbox"
+                  checked={todo.completed}
+                  onChange={() => handleToggle(todo.id)}
+                />
+                <span>{todo.text}</span>
+                <button type="button" onClick={() => handleEditStart(todo)}>
+                  編集
+                </button>
+                <button type="button" onClick={() => handleDelete(todo.id)}>
+                  削除
+                </button>
+              </>
+            )}
           </li>
         ))}
       </ul>
     </div>
   )
 }
+
 export default App
