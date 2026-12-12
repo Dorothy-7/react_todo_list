@@ -26,6 +26,11 @@ function App() {
       ),
     )
   }
+  const handleDelete = (id) => {
+    if (window.confirm('本当によろしいですか？')) {
+      setTodos(todos.filter((todo) => todo.id !== id))
+    }
+  }
 
   const totalCount = todos.length
   const completedCount = todos.filter((todo) => todo.completed).length
@@ -58,6 +63,9 @@ function App() {
               onChange={() => handleToggle(todo.id)}
             />
             <span>{todo.text}</span>
+            <button type="button" onClick={() => handleDelete(todo.id)}>
+              削除
+            </button>
           </li>
         ))}
       </ul>
