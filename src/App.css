@@ -1,0 +1,64 @@
+.app {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.app h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.todo-form,
+.todo-edit-form {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-form input,
+.todo-edit-form input {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 16px;
+}
+
+.todo-edit-form {
+  flex: 1;
+}
+
+.todo-count {
+  margin: 16px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.todo-text {
+  flex: 1;
+}
+
+.todo-text.completed {
+  color: #888;
+  text-decoration: line-through;
+}
+
+button {
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
